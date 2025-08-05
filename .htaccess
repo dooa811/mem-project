@@ -1,0 +1,15 @@
+RewriteEngine On
+
+# Check if the request is for an existing file or directory
+RewriteCond %{REQUEST_FILENAME} -d [OR]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ ^$1 [N]
+
+# If the request URI ends with a file extension, redirect it to the public folder
+RewriteCond %{REQUEST_URI} (\.\w+$) [NC]
+RewriteRule ^(.*)$ /public/$1 [L]
+
+# If the requested file or directory does not exist
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ public/index.php [L]
